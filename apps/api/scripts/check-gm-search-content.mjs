@@ -5,6 +5,7 @@ import pg from "pg";
 import fastify from "fastify";
 
 process.env.CONTENT_SOURCE = "db";
+process.env.DATABASE_URL ??= "postgres://simulee"; // db.js l'exige ; aucune requête ne part
 let role = null;
 const page = {
   slug: "page-temoin", title: "Page témoin", status: "published", visibility: "public", version: 2,
