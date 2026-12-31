@@ -188,6 +188,7 @@ jobs:
           node scripts/check-auth-password-routes.mjs
           node scripts/check-auth-response-lifecycle.mjs
           node scripts/check-gm-access.mjs
+          node scripts/check-gm-search-content.mjs
 
       - name: Check retired Compendium archives
         working-directory: apps/api
