@@ -4295,6 +4295,8 @@ function deriveCorpus({ manifest, byId, navigation, retiredIds, editorBaseById, 
 }): Corpus {
   const articles = [...byId.values()].sort(compareArticles);
   refreshPublicArticleIds(articles);
+  // Une page enregistrée depuis l'éditeur n'a plus son index : sans lui, la recherche du MJ ne la trouvait pas.
+  for (const article of articles) article.__searchText = norm(flattenText(article));
   const publicArticles = articles.map((article) => audienceCopy(article, false)).filter((article): article is Article => article !== null);
   const publicById = new Map(publicArticles.map((article) => [article.id, article]));
   const truthArticles = articles.map((article) => audienceCopy(article, true)).filter((article): article is Article => article !== null);
